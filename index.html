@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科目二模拟考试练习系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">🚗 科目二模拟考试</h1>
+      <p class="app-subtitle">驾照理论考试练习系统</p>
+    </header>
+
+    <main class="app-main">
+      <section id="home-page" class="page active">
+        <div class="stats-card">
+          <div class="stats-header">
+            <h2>📊 考试统计</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="total-exams">0</span>
+              <span class="stat-label">累计考试</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="pass-rate">0%</span>
+              <span class="stat-label">及格率</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="avg-score">0</span>
+              <span class="stat-label">平均分</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="records-card">
+          <div class="records-header">
+            <h2>📋 最近考试记录</h2>
+            <button class="btn-clear" id="clear-records">清空记录</button>
+          </div>
+          <div class="records-list" id="records-list">
+            <p class="empty-tip">暂无考试记录，开始你的第一次模拟考试吧！</p>
+          </div>
+        </div>
+
+        <div class="rules-card">
+          <div class="rules-header">
+            <h2>📖 考试规则</h2>
+          </div>
+          <ul class="rules-list">
+            <li>共 <strong>40</strong> 道题，每题 <strong>2.5</strong> 分，满分 <strong>100</strong> 分</li>
+            <li>四个阶段各 <strong>10</strong> 题：上车准备、起步、行驶、停车</li>
+            <li>考试时间 <strong>45</strong> 分钟，超时自动交卷</li>
+            <li><strong>90</strong> 分及格，答完或超时自动结束</li>
+            <li>每题作答后立即显示对错，但不显示正确答案</li>
+          </ul>
+        </div>
+
+        <div class="start-section">
+          <button class="btn-primary btn-large" id="start-exam">
+            开始模拟考试
+          </button>
+        </div>
+      </section>
+
+      <section id="exam-page" class="page">
+        <div class="gauge-section">
+          <canvas id="gauge-canvas" width="220" height="220"></canvas>
+          <div class="gauge-legend">
+            <div class="legend-item">
+              <span class="legend-dot time"></span>
+              <span>时间进度</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot answer"></span>
+              <span>答题进度</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-info">
+          <div class="stage-tag" id="current-stage">上车准备</div>
+          <div class="question-count">
+            第 <span id="current-num">1</span> / <span id="total-num">40</span> 题
+          </div>
+        </div>
+
+        <div class="question-card" id="question-card">
+          <div class="question-type" id="question-type">判断题</div>
+          <div class="question-content" id="question-content"></div>
+          <div class="options-container" id="options-container"></div>
+        </div>
+
+        <div class="exam-actions">
+          <button class="btn-secondary" id="prev-btn" disabled>上一题</button>
+          <button class="btn-primary" id="next-btn">下一题</button>
+          <button class="btn-submit" id="submit-btn">交卷</button>
+        </div>
+      </section>
+
+      <section id="result-page" class="page">
+        <div class="result-card">
+          <div class="result-header">
+            <div class="result-badge" id="result-badge">🎉 恭喜及格！</div>
+          </div>
+          <div class="score-display">
+            <div class="score-value" id="final-score">0</div>
+            <div class="score-label">最终得分</div>
+          </div>
+          <div class="result-stats">
+            <div class="result-stat">
+              <span class="result-stat-value" id="correct-count">0</span>
+              <span class="result-stat-label">答对</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-stat-value" id="wrong-count">0</span>
+              <span class="result-stat-label">答错</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-stat-value" id="used-time">0</span>
+              <span class="result-stat-label">用时(分)</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="btn-secondary" id="back-home">返回首页</button>
+            <button class="btn-primary" id="retry-exam">再考一次</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>© 2024 科目二模拟考试系统 | 预祝考试顺利！</p>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
